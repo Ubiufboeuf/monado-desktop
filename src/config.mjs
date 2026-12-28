@@ -1,6 +1,8 @@
 import { app } from 'electron'
 import { resolve } from 'node:path'
-import { homedir } from 'node:os'
+import { DATA_PATH } from './paths.mjs'
+
+export { DATA_PATH, DATABASE_PATH } from './paths.mjs'
 
 const root = app.isPackaged
   ? resolve(process.resourcesPath, 'runtime')
@@ -16,9 +18,6 @@ export const NODE_BIN = app.isPackaged
 export const BUN_BIN = app.isPackaged
   ? resolve(root, 'bin/bun')
   : 'bun'
-
-export const DATA_PATH = resolve(homedir(), 'Dev/monado-server')
-export const DATABASE_PATH = resolve(DATA_PATH, 'monado.db')
 
 export const FRONTEND_PORT = 7101
 export const BACKEND_PORT = 7102

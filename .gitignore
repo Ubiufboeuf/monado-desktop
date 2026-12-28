@@ -7,3 +7,5 @@ out/
 *.db
 *.db-shm
 *.db-wal
+monado.db*
+.sync-*/

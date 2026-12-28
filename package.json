@@ -5,8 +5,9 @@
   "type": "module",
   "main": "src/main.mjs",
   "scripts": {
-    "update": "git submodule update --init --recursive",
-    "upgrade": "git submodule update --init --remote",
+    "sync": "node scripts/sync.mjs",
+    "update": "git submodule update --init --recursive && bun run sync",
+    "upgrade": "git submodule update --init --remote && bun run sync",
     "install:apps": "cd apps/monado && bun install --frozen-lockfile && cd ../monado-server && bun install --frozen-lockfile",
     "build:frontend": "cd apps/monado && PUBLIC_API_URL=https://localhost:7102 ADAPTER=node bun run build",
     "build": "bun run build:frontend && node scripts/package.mjs",

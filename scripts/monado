@@ -10,6 +10,12 @@ case "${1:-start}" in
     exec "$(readlink -f "$EXECUTABLE")"
     ;;
 
+  sync)
+    cd "$ROOT"
+
+    bun run sync
+    ;;
+
   update)
     cd "$ROOT"
 
@@ -39,12 +45,13 @@ case "${1:-start}" in
   help|--help|-h)
     echo "Uso: monado [comando]"
     echo ""
-    echo "  start    Inicia Monado"
-    echo "  update   Actualiza y recompila Monado"
-    echo "  build    Recompila Monado"
+    echo "  start     Inicia Monado"
+    echo "  sync      Sincroniza la base de datos con Turso"
+    echo "  update    Actualiza, sincroniza y recompila Monado"
+    echo "  build     Recompila Monado"
     echo "  rollback  Recupera la versión anterior"
     echo "  versions  Lista las versiones disponibles"
-    echo "  help     Muestra esta ayuda"
+    echo "  help      Muestra esta ayuda"
     ;;
 
   *)
