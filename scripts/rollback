@@ -1,0 +1,37 @@
+#!/usr/bin/env bash
+
+set -euo pipefail
+
+ROOT="$HOME/Dev/monado-desktop/dist"
+CURRENT="$(readlink -e "$ROOT/current")"
+VERSION="$(basename "$(dirname "$CURRENT")")"
+
+PREVIOUS=0
+
+for directory in "$ROOT"/releases/*; do
+  [[ -d "$directory" ]] || continue
+
+  release="$(basename "$directory")"
+
+  [[ "$release" =~ ^[0-9]+$ ]] || continue
+  [[ -x "$directory/Monado-linux-x64/monado" ]] || continue
+
+  if (( release < VERSION && release > PREVIOUS )); then
+    PREVIOUS="$release"
+  fi
+done
+
+if (( PREVIOUS == 0 )); then
+  echo "No existen versiones anteriores disponibles." >&2
+  exit 1
+fi
+
+TARGET="$ROOT/releases/$PREVIOUS/Monado-linux-x64"
+TEMPORARY="$ROOT/current-rollback-$$"
+
+trap 'rm -f "$TEMPORARY"' EXIT
+
+ln -s "$TARGET" "$TEMPORARY"
+mv -Tf "$TEMPORARY" "$ROOT/current"
+
+echo "Rollback completado: $VERSION → $PREVIOUS"

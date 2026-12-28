@@ -3,11 +3,11 @@
 set -euo pipefail
 
 ROOT="$HOME/Dev/monado-desktop"
-EXECUTABLE="$ROOT/dist/Monado-linux-x64/monado"
+EXECUTABLE="$ROOT/dist/current/monado"
 
 case "${1:-start}" in
   start)
-    exec "$EXECUTABLE"
+    exec "$(readlink -f "$EXECUTABLE")"
     ;;
 
   update)
@@ -24,12 +24,26 @@ case "${1:-start}" in
     bun run build
     ;;
 
+  rollback)
+    "$ROOT/scripts/rollback"
+    ;;
+
+  versions)
+    ls -1 "$ROOT/dist/releases" | sort -nr
+
+    echo ""
+    echo "Versión seleccionada:"
+    basename "$(dirname "$(readlink -f "$ROOT/dist/current")")"
+    ;;
+
   help|--help|-h)
     echo "Uso: monado [comando]"
     echo ""
     echo "  start    Inicia Monado"
     echo "  update   Actualiza y recompila Monado"
     echo "  build    Recompila Monado"
+    echo "  rollback  Recupera la versión anterior"
+    echo "  versions  Lista las versiones disponibles"
     echo "  help     Muestra esta ayuda"
     ;;
 
