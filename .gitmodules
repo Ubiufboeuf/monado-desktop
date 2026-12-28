@@ -1,0 +1,8 @@
+[submodule "apps/monado"]
+	path = apps/monado
+	url = https://github.com/Ubiufboeuf/monado
+	branch = main
+[submodule "apps/monado-server"]
+	path = apps/monado-server
+	url = https://github.com/Ubiufboeuf/monado-server
+	branch = main

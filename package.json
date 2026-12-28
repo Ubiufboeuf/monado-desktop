@@ -1,0 +1,17 @@
+{
+  "name": "monado-desktop",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "main": "src/main.mjs",
+  "scripts": {
+    "update": "git submodule update --init --recursive",
+    "upgrade": "git submodule update --init --remote",
+    "install:apps": "cd apps/monado && bun install --frozen-lockfile && cd ../monado-server && bun install --frozen-lockfile",
+    "build:frontend": "cd apps/monado && ADAPTER=node bun run build",
+    "start": "electron ."
+  },
+  "devDependencies": {
+    "electron": "^45.8.2"
+  }
+}
