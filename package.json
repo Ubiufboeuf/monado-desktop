@@ -8,10 +8,12 @@
     "update": "git submodule update --init --recursive",
     "upgrade": "git submodule update --init --remote",
     "install:apps": "cd apps/monado && bun install --frozen-lockfile && cd ../monado-server && bun install --frozen-lockfile",
-    "build:frontend": "cd apps/monado && ADAPTER=node bun run build",
+    "build:frontend": "cd apps/monado && PUBLIC_API_URL=https://localhost:7102 ADAPTER=node bun run build",
+    "build": "bun run build:frontend && node scripts/package.mjs",
     "start": "electron ."
   },
   "devDependencies": {
+    "@electron/packager": "^20.3.1",
     "electron": "^45.8.2"
   }
 }

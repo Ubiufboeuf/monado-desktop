@@ -3,3 +3,7 @@ dist/
 out/
 .cert/
 .env
+.package/
+*.db
+*.db-shm
+*.db-wal

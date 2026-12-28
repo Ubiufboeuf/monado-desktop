@@ -1,10 +1,21 @@
+import { app } from 'electron'
 import { resolve } from 'node:path'
 import { homedir } from 'node:os'
 
-const root = resolve(import.meta.dirname, '..')
+const root = app.isPackaged
+  ? resolve(process.resourcesPath, 'runtime')
+  : resolve(import.meta.dirname, '..')
 
 export const FRONTEND_PATH = resolve(root, 'apps/monado')
 export const BACKEND_PATH = resolve(root, 'apps/monado-server')
+
+export const NODE_BIN = app.isPackaged
+  ? resolve(root, 'bin/node')
+  : 'node'
+
+export const BUN_BIN = app.isPackaged
+  ? resolve(root, 'bin/bun')
+  : 'bun'
 
 export const DATA_PATH = resolve(homedir(), 'Dev/monado-server')
 export const DATABASE_PATH = resolve(DATA_PATH, 'monado.db')

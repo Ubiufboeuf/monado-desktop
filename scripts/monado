@@ -1,0 +1,40 @@
+#!/usr/bin/env bash
+
+set -euo pipefail
+
+ROOT="$HOME/Dev/monado-desktop"
+EXECUTABLE="$ROOT/dist/Monado-linux-x64/monado"
+
+case "${1:-start}" in
+  start)
+    exec "$EXECUTABLE"
+    ;;
+
+  update)
+    cd "$ROOT"
+
+    bun run upgrade
+    bun run install:apps
+    bun run build
+    ;;
+
+  build)
+    cd "$ROOT"
+
+    bun run build
+    ;;
+
+  help|--help|-h)
+    echo "Uso: monado [comando]"
+    echo ""
+    echo "  start    Inicia Monado"
+    echo "  update   Actualiza y recompila Monado"
+    echo "  build    Recompila Monado"
+    echo "  help     Muestra esta ayuda"
+    ;;
+
+  *)
+    echo "Comando desconocido: $1" >&2
+    exit 1
+    ;;
+esac

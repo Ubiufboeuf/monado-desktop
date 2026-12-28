@@ -3,11 +3,12 @@ import {
   FRONTEND_PATH,
   FRONTEND_PORT,
   CERT_PATH,
-  KEY_PATH
+  KEY_PATH,
+  NODE_BIN
 } from '../config.mjs'
 
 export function startFrontend () {
-  return spawn('node', ['dist/server/entry.mjs'], {
+  return spawn(NODE_BIN, ['dist/server/entry.mjs'], {
     cwd: FRONTEND_PATH,
     stdio: 'inherit',
     env: {
